@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORLD | Server Status</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap');
+
+:root {
+  --green: #39f27b;
+  --bg: #080d0a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: white;
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 15%,rgba(37,230,108,.18),transparent 50%),
+  linear-gradient(180deg,#080e0a,#101912);
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #26352b;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.logo span { color: var(--green); }
+
+nav { display: flex; gap: 25px; }
+nav a { color: white; text-decoration: none; font-size: 14px; }
+
+main {
+  max-width: 950px;
+  width: 92%;
+  margin: 70px auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: clamp(35px,7vw,60px);
+}
+
+h1 span { color: var(--green); }
+
+.subtitle {
+  text-align: center;
+  color: #a9b8ae;
+  margin-bottom: 40px;
+}
+
+.summary {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.pill {
+  padding: 12px 18px;
+  background: #101b14;
+  border: 1px solid #29382e;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.server {
+  padding: 23px;
+  background: rgba(13,22,17,.92);
+  border: 1px solid #26382c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.name {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.kind {
+  color: #a9b8ae;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.online { border-color: #39f27b66; }
+.online .dot {
+  background: #39f27b;
+  box-shadow: 0 0 12px #39f27b;
+}
+.online .status { color: #8effb4; }
+
+.offline { border-color: #ff555566; }
+.offline .dot {
+  background: #ff5555;
+  box-shadow: 0 0 12px #ff5555;
+}
+.offline .status { color: #ff7777; }
+
+.maintenance { border-color: #ffbe3280; }
+.maintenance .dot {
+  background: #ffbe32;
+  box-shadow: 0 0 12px #ffbe32;
+}
+.maintenance .status { color: #ffbe32; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718078;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  header { flex-direction: column; gap: 18px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WORLD<span></span></div>
+  <nav><a href="index.html">Start</a><a href="status.html">Server Status</a></nav>
+</header>
+
+<main>
+  <h1>SERVER <span>STATUS</span></h1>
+  <p class="subtitle">WORLD NETWORK · SERVERÜBERSICHT</p>
+
+  <div class="summary" id="summary"></div>
+  <section class="grid" id="server-list"></section>
+</main>
+
+<footer>
+  © 2026 WORLD<br>We are not afiliated with Mojang, AB.
+</footer>
+
+<script>
+
+// ==================================
+// SERVERSTATUS HIER ÄNDERN
+// ONLINE | OFFLINE | WARTUNG
+// ==================================
+
+const servers = [
+  { name: "Lobby-1", status: "ONLINE" },
+  { name: "CB-1", status: "ONLINE" },
+  { name: "Farm-1", status: "ONLINE" },
+  { name: "Nether-1", status: "ONLINE" },
+  { name: "End-1", status: "OFFLINE" }
+];
+
+const list = document.getElementById("server-list");
+const summary = document.getElementById("summary");
+
+const counts = {
+  ONLINE: 0,
+  OFFLINE: 0,
+  WARTUNG: 0
+};
+
+servers.forEach(server => {
+
+  const status = server.status.toUpperCase();
+
+  if (!Object.hasOwn(counts, status)) return;
+
+  counts[status]++;
+
+  const card = document.createElement("article");
+
+  const cssClass = {
+    ONLINE: "online",
+    OFFLINE: "offline",
+    WARTUNG: "maintenance"
+  }[status];
+
+  card.className = "server " + cssClass;
+
+  card.innerHTML = `
+    <div>
+      <div class="name">${server.name}</div>
+      <div class="kind">Minecraft Server</div>
+    </div>
+
+    <div class="status">
+      <span class="dot"></span>
+      ${status}
+    </div>
+  `;
+
+  list.appendChild(card);
+});
+
+summary.innerHTML = `
+  <div class="pill">🟢 ${counts.ONLINE} Online</div>
+  <div class="pill">🟡 ${counts.WARTUNG} Wartung</div>
+  <div class="pill">🔴 ${counts.OFFLINE} Offline</div>
+`;
+
+</script>
+</body>
+</html>

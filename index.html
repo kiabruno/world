@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d0a"><title>WORLD | Citybuild</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--accent:#39f27b;--accent2:#087c3b;--bg:#080d0a;--panel:rgba(13,22,17,.88);--muted:#a9b8ae}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 20%,rgba(37,230,108,.18),transparent 42%),radial-gradient(ellipse at 8% 75%,rgba(9,110,54,.17),transparent 36%),linear-gradient(180deg,#080e0a,#101912 58%,#080d0a)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.13;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,7vw,100px);border-bottom:1px solid rgba(255,255,255,.09);background:rgba(6,12,8,.82);backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.brand{font:800 17px Inter,Arial,sans-serif;letter-spacing:4px}.brand b{color:var(--accent)}
+nav{display:flex;gap:30px;align-items:center}nav a{font-size:14px;letter-spacing:1px;text-transform:none;text-decoration:none;color:#d4ddd6;font-weight:600;padding:9px 2px;border-bottom:2px solid transparent;transition:.2s}nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.header-tag{font-size:12px;letter-spacing:2px;color:#8effb4;border:1px solid rgba(57,242,123,.3);padding:8px 12px}
+main{width:min(1060px,92%);margin:auto}
+.hero{min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:70px 0 58px;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;left:50%;top:35px;transform:translateX(-50%);width:min(850px,100%);height:430px;background:radial-gradient(ellipse,rgba(36,220,103,.17),transparent 67%);filter:blur(12px)}
+.city{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:.72;pointer-events:none}
+.tower{position:absolute;bottom:0;background:linear-gradient(90deg,#101b14,#1d2b20 48%,#101811);border-top:5px solid #244c32}
+.tower:after{content:"";position:absolute;inset:15px 8px;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(57,242,123,.3) 18px 22px,transparent 23px 34px),repeating-linear-gradient(0deg,transparent 0 24px,rgba(57,242,123,.18) 25px 29px,transparent 30px 42px)}
+.t1{left:0;width:17%;height:140px;clip-path:polygon(0 15%,65% 15%,65% 0,100% 0,100% 100%,0 100%)}
+.t2{left:16%;width:13%;height:220px;clip-path:polygon(0 10%,35% 10%,35% 0,100% 0,100% 100%,0 100%)}
+.t3{right:13%;width:17%;height:185px;clip-path:polygon(0 0,60% 0,60% 15%,100% 15%,100% 100%,0 100%)}
+.t4{right:0;width:16%;height:125px}
+.hero-content{width:100%;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid rgba(57,242,123,.3);background:rgba(57,242,123,.07);color:#8effb4;font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase}
+.kicker:before{content:"";width:7px;height:7px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.logo{font:900 clamp(54px,11vw,112px)/1.2 Inter,Arial,sans-serif;letter-spacing:clamp(2px,1vw,10px);margin:27px 0 5px;color:#fff;text-shadow:0 5px 0 #12552e,0 0 24px rgba(57,242,123,.42),0 0 65px rgba(57,242,123,.2)}
+.logo span{color:var(--accent)}.tagline{font-size:clamp(17px,3vw,23px);letter-spacing:7px;text-transform:uppercase;color:#c7d2ca;margin-bottom:30px}
+.rule{width:70px;height:3px;margin:0 auto 29px;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+.server-box{width:min(570px,100%);margin:0 auto;padding:21px 24px 23px;border:1px solid rgba(57,242,123,.38);background:linear-gradient(135deg,rgba(19,34,24,.95),rgba(9,16,12,.94));box-shadow:0 18px 55px rgba(0,0,0,.4),0 0 35px rgba(57,242,123,.08);position:relative}
+.server-box:before,.server-box:after{content:"";position:absolute;width:18px;height:18px;border-color:var(--accent);border-style:solid}
+.server-box:before{top:-1px;left:-1px;border-width:2px 0 0 2px}.server-box:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.small-label{font-size:13px;letter-spacing:4px;color:#8effb4;font-weight:700;text-transform:uppercase}
+.ip-line{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+#server-ip{font:700 clamp(16px,3vw,23px) Inter,Arial,sans-serif;letter-spacing:1px}
+.copy{border:0;background:var(--accent);color:#061109;padding:12px 18px;font:800 14px Inter,Arial,sans-serif;letter-spacing:1px;cursor:pointer;transition:.2s}
+.copy:hover{background:#80ffab;box-shadow:0 0 22px rgba(57,242,123,.4);transform:translateY(-2px)}
+.discord{display:inline-flex;align-items:center;gap:11px;margin:20px auto 0;padding:13px 22px;color:white;text-decoration:none;background:#5865f2;border:1px solid rgba(255,255,255,.22);font:700 14px Orbitron,sans-serif;letter-spacing:1px;box-shadow:0 9px 25px rgba(88,101,242,.2);transition:.2s}
+.discord:hover{transform:translateY(-3px);background:#7180ff}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;gap:14px;margin:32px auto 0}
+.stat{padding:18px 20px;background:rgba(13,22,17,.82);border:1px solid rgba(255,255,255,.09);box-shadow:0 12px 35px rgba(0,0,0,.22)}
+.stat-top{font:800 24px Inter,Arial,sans-serif}.stat-caption{margin-top:7px;color:var(--muted);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d59c37;box-shadow:0 0 10px #d59c37;margin:0 8px 2px 0}
+.about-section{padding:62px 0 82px;text-align:center;border-top:1px solid rgba(255,255,255,.07)}
+h2{font:800 clamp(25px,4vw,34px) Inter,Arial,sans-serif;letter-spacing:2px;margin:0 0 17px}h2 span{color:var(--accent)}
+.about{max-width:720px;margin:auto;color:#c1cdc4;font-size:20px;line-height:1.55}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 0}
+.feature{padding:22px 14px;background:rgba(17,29,21,.75);border:1px solid rgba(57,242,123,.14)}
+.feature strong{display:block;color:#fff;font-size:20px;letter-spacing:1px}.feature span{color:var(--muted);font-size:15px}
+footer{padding:25px;text-align:center;color:#718078;font-size:13px;letter-spacing:2px;border-top:1px solid rgba(255,255,255,.07)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#12251a;border:1px solid var(--accent);padding:11px 18px;opacity:0;transition:.25s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){header{height:auto;min-height:70px;gap:12px;flex-wrap:wrap;padding:16px 18px;justify-content:center}nav{gap:17px}nav a{font-size:13px}.header-tag{display:none}.hero{min-height:610px}.features{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.tagline{letter-spacing:4px}.tower{opacity:.55}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">WORLD<b></b></div>
+  <nav><a href="index.html">Start</a><a href="status.html">Server Status</a></nav>
+  
+</header>
+<main>
+<section class="hero" id="start">
+  <div class="city"><div class="tower t1"></div><div class="tower t2"></div><div class="tower t3"></div><div class="tower t4"></div></div>
+  <div class="hero-content">
+    <div class="kicker">MINECRAFT CITYBUILD SERVER</div>
+    <div class="logo">W<span>O</span>RLD</div>
+    <div class="tagline">Deine Stadt. Deine Welt.</div>
+    <div class="rule"></div>
+    <div class="server-box">
+      <div class="small-label">Spiele jetzt mit</div>
+      <div class="ip-line"><span id="server-ip">world.net</span><button class="copy" id="copy-btn">IP KOPIEREN</button></div>
+    </div>
+    <a class="discord" id="discord" href="https://discord.gg/DEIN-LINK" target="_blank" rel="noopener"><span>🠮</span> DISCORD BEITRETEN 🠰</a>
+    <div class="stats">
+      <div class="stat"><div class="stat-top"><span class="status-dot"></span><span id="server-status">Online</span></div><div class="stat-caption">Serverstatus</div></div>
+      <div class="stat"><div class="stat-top" id="online-count">2</div><div class="stat-caption">Spieler online</div></div>
+    </div>
+  </div>
+</section>
+<section class="about-section" id="about">
+  <h2>WAS IST <span>WORLD</span>?</h2>
+  <p class="about">Willkommen auf WORLD – Wir sind ein Deutsch Citybuild server. Wir wollen eine Große Community aufbauen. Bei uns kanst du kanz viel z.B bauen oder mit amderen pvp spielen.</p>
+  <div class="features">
+    <div class="feature"><strong>▦ CITYBUILD</strong><span>Baue und gestalte deine eigene Stadt.</span></div>
+    <div class="feature"><strong>◇ COMMUNITY</strong><span>Lerne andere Spieler kennen.</span></div>
+    <div class="feature"><strong>✦ DEINE WELT</strong><span>Deine Ideen werden Wirklichkeit.</span></div>
+  </div>
+</section>
+</main>
+<footer>© 2026 WORLD<br>We are not afiliated with Mojang, AB.</footer>
+<div id="toast" role="status">Server-IP kopiert!</div>
+<script>
+const SERVER_IP="worldnet.mcsh.gg"; // Hier deine echte Server-IP eintragen
+document.getElementById("server-ip").textContent=SERVER_IP;
+document.getElementById("copy-btn").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(SERVER_IP);const t=document.getElementById("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+ catch{alert("Bitte kopiere die Server-IP: "+SERVER_IP)}
+});
+</script>
+</body></html>
