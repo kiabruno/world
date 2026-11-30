@@ -151,13 +151,63 @@ h1 span { color: var(--green); }
 }
 .maintenance .status { color: #ffbe32; }
 
-/* NEU: STÖRUNG */
 .stoerung { border-color: #ff8c4266; }
 .stoerung .dot {
   background: #ff8c42;
   box-shadow: 0 0 12px #ff8c42;
 }
 .stoerung .status { color: #ff9e61; }
+
+/* SERVER-INFORMATIONEN */
+
+.info-section {
+  margin-top: 35px;
+  padding: 25px;
+  background: rgba(13,22,17,.92);
+  border: 1px solid #26382c;
+}
+
+.info-title {
+  font-size: 19px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  color: var(--green);
+}
+
+.info-item {
+  padding: 15px;
+  margin-bottom: 10px;
+  background: #101b14;
+  border-left: 3px solid #39f27b;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-item.warning {
+  border-color: #ff8c42;
+}
+
+.info-item.danger {
+  border-color: #ff5555;
+}
+
+.info-item.maintenance-info {
+  border-color: #ffbe32;
+}
+
+.info-name {
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.info-text {
+  color: #a9b8ae;
+  font-size: 13px;
+  line-height: 1.6;
+}
 
 footer {
   text-align: center;
@@ -189,6 +239,25 @@ footer {
 
   <div class="summary" id="summary"></div>
   <section class="grid" id="server-list"></section>
+
+  <!-- SERVER-INFORMATIONEN -->
+
+  <section class="info-section">
+
+    <div class="info-title">
+      SERVER-INFORMATIONEN
+    </div>
+
+
+    <div class="info-item danger">
+      <div class="info-name">🔴 Server-Ausfälle</div>
+      <div class="info-text">
+        Wie ihr mitbekommen habt ist der server seit heute (30.12.2026, 18:27 uhr) nicht mehr online. Das liegt an unserem Hoster das der mommentarn ein par start schwirigeiten hat, wir infomiren heu sobalt der server wider online ist!
+      </div>
+    </div>
+
+  </section>
+
 </main>
 
 <footer>
@@ -245,7 +314,7 @@ servers.forEach(server => {
   card.innerHTML = `
     <div>
       <div class="name">${server.name}</div>
-      <div class="kind">Wird jede 5 Minuten aktualisiert</div>
+      <div class="kind">Fehler beim Laden der Daten!</div>
     </div>
 
     <div class="status">
@@ -265,5 +334,6 @@ summary.innerHTML = `
 `;
 
 </script>
+
 </body>
 </html>
