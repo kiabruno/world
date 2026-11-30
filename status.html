@@ -190,7 +190,7 @@ footer {
 // ==================================
 
 const servers = [
-  { name: "Lobby-1", status: "ONLINE" },
+  { name: "Lobby-1", status: "STÖRUNG" },
   { name: "CB-1", status: "ONLINE" },
   { name: "Farm-1", status: "ONLINE" },
   { name: "Farm-2", status: "ONLINE" },
@@ -221,7 +221,8 @@ servers.forEach(server => {
   const cssClass = {
     ONLINE: "online",
     OFFLINE: "offline",
-    WARTUNG: "maintenance"
+    WARTUNG: "maintenance",
+    STÖRUNG: "störung"
   }[status];
 
   card.className = "server " + cssClass;
@@ -244,6 +245,7 @@ servers.forEach(server => {
 summary.innerHTML = `
   <div class="pill">🟢 ${counts.ONLINE} Online</div>
   <div class="pill">🟡 ${counts.WARTUNG} Wartung</div>
+  <div class="pill">🟡 ${counts.STÖRUNG} Störung</div>
   <div class="pill">🔴 ${counts.OFFLINE} Offline</div>
 `;
 
