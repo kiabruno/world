@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WORLD | Server Status</title>
 <link rel="icon" type="image/png" href="logo.png">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap');
 
@@ -29,8 +30,9 @@ body:before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse at 50% 15%,rgba(37,230,108,.18),transparent 50%),
-  linear-gradient(180deg,#080e0a,#101912);
+  background:
+    radial-gradient(ellipse at 50% 15%,rgba(37,230,108,.18),transparent 50%),
+    linear-gradient(180deg,#080e0a,#101912);
 }
 
 header {
@@ -149,12 +151,13 @@ h1 span { color: var(--green); }
 }
 .maintenance .status { color: #ffbe32; }
 
-.störung { border-color: #ffbe3280; }
-.störung .dot {
-  background: #ffbe32;
-  box-shadow: 0 0 12px #ffbe32;
+/* NEU: STÖRUNG */
+.stoerung { border-color: #ff8c4266; }
+.stoerung .dot {
+  background: #ff8c42;
+  box-shadow: 0 0 12px #ff8c42;
 }
-.störung .status { color: #ffbe32; }
+.stoerung .status { color: #ff9e61; }
 
 footer {
   text-align: center;
@@ -174,7 +177,10 @@ footer {
 
 <header>
   <div class="logo">WORLD<span></span></div>
-  <nav><a href="index.html">Start</a><a href="status.html">Server Status</a></nav>
+  <nav>
+    <a href="index.html">Start</a>
+    <a href="status.html">Server Status</a>
+  </nav>
 </header>
 
 <main>
@@ -186,24 +192,25 @@ footer {
 </main>
 
 <footer>
-  © 2026 WORLD<br>We are not afiliated with Mojang, AB.
+  © 2026 WORLD<br>
+  We are not affiliated with Mojang, AB.
 </footer>
 
 <script>
 
 // ==================================
 // SERVERSTATUS HIER ÄNDERN
-// ONLINE | OFFLINE | WARTUNG
+// ONLINE | OFFLINE | WARTUNG | STÖRUNG
 // ==================================
 
 const servers = [
   { name: "Lobby-1", status: "STÖRUNG" },
-  { name: "CB-1", status: "ONLINE" },
-  { name: "Farm-1", status: "ONLINE" },
-  { name: "Farm-2", status: "ONLINE" },
-  { name: "Nether-1", status: "ONLINE" },
-  { name: "End-1", status: "WARTUNG" },
-  { name: "Event-1", status: "OFFLINE" }
+  { name: "CB-1", status: "STÖRUNG" },
+  { name: "Farm-1", status: "STÖRUNG" },
+  { name: "Farm-2", status: "STÖRUNG" },
+  { name: "Nether-1", status: "STÖRUNG" },
+  { name: "End-1", status: "STÖRUNG" },
+  { name: "Event-1", status: "STÖRUNG" }
 ];
 
 const list = document.getElementById("server-list");
@@ -212,7 +219,8 @@ const summary = document.getElementById("summary");
 const counts = {
   ONLINE: 0,
   OFFLINE: 0,
-  WARTUNG: 0
+  WARTUNG: 0,
+  STÖRUNG: 0
 };
 
 servers.forEach(server => {
@@ -229,7 +237,7 @@ servers.forEach(server => {
     ONLINE: "online",
     OFFLINE: "offline",
     WARTUNG: "maintenance",
-    STÖRUNG: "störung"
+    STÖRUNG: "stoerung"
   }[status];
 
   card.className = "server " + cssClass;
@@ -237,7 +245,7 @@ servers.forEach(server => {
   card.innerHTML = `
     <div>
       <div class="name">${server.name}</div>
-      <div class="kind">Wird jede 5 Minuten Aktualisiert</div>
+      <div class="kind">Wird jede 5 Minuten aktualisiert</div>
     </div>
 
     <div class="status">
@@ -251,9 +259,9 @@ servers.forEach(server => {
 
 summary.innerHTML = `
   <div class="pill">🟢 ${counts.ONLINE} Online</div>
-  <div class="pill">🟡 ${counts.WARTUNG} Wartung</div>
-  <div class="pill">🟡 ${counts.STORUNG} Störung</div>
   <div class="pill">🔴 ${counts.OFFLINE} Offline</div>
+  <div class="pill">🟡 ${counts.WARTUNG} Wartung</div>
+  <div class="pill">🟠 ${counts["STÖRUNG"]} Störung</div>
 `;
 
 </script>
