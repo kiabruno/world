@@ -149,6 +149,13 @@ h1 span { color: var(--green); }
 }
 .maintenance .status { color: #ffbe32; }
 
+.störung { border-color: #ffbe3280; }
+.störung .dot {
+  background: #ffbe32;
+  box-shadow: 0 0 12px #ffbe32;
+}
+.störung .status { color: #ffbe32; }
+
 footer {
   text-align: center;
   padding: 25px;
@@ -245,7 +252,7 @@ servers.forEach(server => {
 summary.innerHTML = `
   <div class="pill">🟢 ${counts.ONLINE} Online</div>
   <div class="pill">🟡 ${counts.WARTUNG} Wartung</div>
-  <div class="pill">🟡 ${counts.STÖRUNG} Störung</div>
+  <div class="pill">🟡 ${counts.STORUNG} Störung</div>
   <div class="pill">🔴 ${counts.OFFLINE} Offline</div>
 `;
 
