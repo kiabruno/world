@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBWorld | Serverliste</title>
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Segoe UI,Arial,sans-serif;
+  color:#effff2;
+  background:radial-gradient(ellipse at top,#19452a,#080f0b 70%);
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:18px 8%;
+  background:#101e15;
+  border-bottom:1px solid #284b32;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:900;
+  color:#79ff8b;
+}
+
+.links{
+  display:flex;
+  gap:10px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#b5e5bf;
+  padding:12px 16px;
+  border-radius:12px;
+}
+
+nav a:hover,.active{
+  background:#203d29;
+  color:#a0ffab;
+}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:55px 20px;
+}
+
+.heading{
+  text-align:center;
+  margin-bottom:38px;
+}
+
+.badge{
+  display:inline-block;
+  color:#a3ffb0;
+  background:#203d29;
+  border:1px solid #3c7047;
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+h1{
+  font-size:clamp(38px,7vw,76px);
+  letter-spacing:-3px;
+  margin:15px 0 8px;
+  color:#83ff92;
+}
+
+.heading p{color:#a7bfad}
+
+.summary{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));
+  gap:18px;
+}
+
+.card{
+  padding:24px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#192e20,#101c14);
+  border:1px solid #2c4933;
+  transition:transform .2s,border-color .2s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  border-color:#65bc76;
+}
+
+.card.off{
+  background:linear-gradient(145deg,#211f20,#151516);
+  border-color:#403537;
+}
+
+.card.wartung{
+  background:linear-gradient(145deg,#302719,#1c1810);
+  border-color:#66502c;
+}
+
+.icon{
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:#25462e;
+  font-size:26px;
+}
+
+.off .icon{background:#35282a}
+.wartung .icon{background:#49381e}
+
+h2{
+  font-size:25px;
+  margin:17px 0 12px;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.online{
+  color:#83ff98;
+  background:#1b3c26;
+}
+
+.offline{
+  color:#ff8585;
+  background:#402326;
+}
+
+.maintenance{
+  color:#ffd166;
+  background:#40331b;
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:currentColor;
+  box-shadow:0 0 10px currentColor;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:#809988;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">◆ CBWorld</div>
+  <div class="links">
+    <a href="index.html">Startseite</a>
+    <a href="status.html" class="active">Server Status</a>
+    <a href="vote.html" class="active">Vote</a>
+  </div>
+</nav>
+
+<main>
+  <div class="heading">
+    <span class="badge">CBWORLD NETWORK</span>
+    <h1>Serverliste</h1>
+    <p>Hier findest du den Status unserer Minecraft-Server.</p>
+
+    <div class="summary">
+      <span class="status online">
+        <span class="dot"></span>5 Online
+      </span>
+      <span class="status maintenance">
+        <span class="dot"></span>1 In Wartung
+      </span>
+      <span class="status offline">
+        <span class="dot"></span>2 Offline
+      </span>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="icon">🎉</div>
+      <h2>Event-1</h2>
+      <span class="status online">
+        <span class="dot"></span>Online
+      </span>
+    </article>
+        <article class="card">
+      <div class="icon">🎉</div>
+      <h2>Event-2</h2>
+      <span class="status online">
+        <span class="dot"></span>Online
+      </span>
+    </article>
+    <article class="card">
+      <div class="icon">🌾</div>
+      <h2>Farm-1</h2>
+      <span class="status online">
+        <span class="dot"></span>Online
+      </span>
+    </article>
+
+    <article class="card">
+      <div class="icon">🔥</div>
+      <h2>Nether-1</h2>
+      <span class="status online">
+        <span class="dot"></span>Online
+      </span>
+    </article>
+
+    <article class="card">
+      <div class="icon">🌿</div>
+      <h2>CB1</h2>
+      <span class="status online">
+        <span class="dot"></span>Online
+      </span>
+    </article>
+        <article class="card off">
+      <div class="icon">🌿</div>
+      <h2>CB2</h2>
+      <span class="status offline">
+        <span class="dot"></span>Offline
+      </span>
+    </article>
+
+    <article class="card wartung">
+      <div class="icon">🏰</div>
+      <h2>Lobby-1</h2>
+      <span class="status maintenance">
+        <span class="dot"></span>In Wartung
+      </span>
+    </article>
+
+    <article class="card off">
+      <div class="icon">⚔️</div>
+      <h2>PVP-1</h2>
+      <span class="status offline">
+        <span class="dot"></span>Offline
+      </span>
+    </article>
+
+  </div>
+</main>
+
+<footer>© CBWorld · Minecraft Network</footer>
+
+</body>
+</html>
